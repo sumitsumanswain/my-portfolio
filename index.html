@@ -5,18 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sumitdev-Portfolio</title>
     <link rel="stylesheet" href="style.css" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double+Ink:wght@100..900&family=Kanit:ital,wght@0,100;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <section class="hero" id="home">
       <header class="site-header">
-        <a class="brand" href="#home">sumitdev.</a>
-        <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand-name" href="#home">Sumitdev.</a>
+        <nav class="site-nav" id="main-navigation" aria-label="Main navigation">
           <a class="active" href="#home" aria-current="page">HOME</a>
           <a href="#services">SERVICES</a>
           <a href="#work">WORK</a>
           <a href="#about">ABOUT</a>
           <a href="#project">PROJECT</a>
         </nav>
+        <button class="menu-toggle"   >
+          <img src="menu-icon.svg" alt="Menu" class="menu-icon">
+        </button>
       </header>
       <canvas id="dots" aria-hidden="true"></canvas>
     </section>

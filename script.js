@@ -1,6 +1,27 @@
+// generate the menu icon button  feature
+
+const menuToggle = document.querySelector(".menu-toggle");
+const siteNav = document.querySelector(".site-nav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+  siteNav.classList.toggle("is-open", !isOpen);
+});
+
+siteNav.addEventListener("click", (event) => {
+  if (event.target instanceof HTMLAnchorElement) {
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+    siteNav.classList.remove("is-open");
+  }
+});
+
+// background animation for the dots
+
 const canvas = document.getElementById("dots");
 const ctx = canvas.getContext("2d");
-
 let width, height;
 let dots = [];
 let pixelRatio = 1;

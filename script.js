@@ -3,6 +3,19 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 
+// active the nav bar link feature change-4
+function setActiveLink(activeLink) {
+  siteNav.querySelectorAll("a").forEach((link) => {
+    const isActive = link === activeLink;
+    link.classList.toggle("active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
 menuToggle.addEventListener("click", () => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isOpen));
@@ -11,12 +24,25 @@ menuToggle.addEventListener("click", () => {
 });
 
 siteNav.addEventListener("click", (event) => {
-  if (event.target instanceof HTMLAnchorElement) {
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open menu");
-    siteNav.classList.remove("is-open");
+  // change-2 in nav bar active
+  const link = event.target instanceof Element ? event.target.closest("a") : null;
+  if (!link || !siteNav.contains(link)) {
+    return;
   }
+
+  setActiveLink(link);
+
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open menu");
+  siteNav.classList.remove("is-open");
 });
+// change-3 in nav bar active
+const currentLink = [...siteNav.querySelectorAll("a")].find(
+  (link) => link.hash === window.location.hash,
+);
+if (currentLink) {
+  setActiveLink(currentLink);
+}
 
 // background animation for the dots
 

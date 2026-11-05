@@ -1,4 +1,5 @@
-create doted gide animated background * {
+create doted gide animated background 
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -43,6 +44,11 @@ body {
   letter-spacing: 0.2px;
   line-height: 1;
   text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.brand:hover {
+  color: #a9a5a2;
 }
 
 .site-nav {
@@ -65,6 +71,17 @@ body {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition:
+    color 0.25s ease,
+    text-decoration-color 0.25s ease;
+}
+
+.site-nav a:hover {
+  color: #8C00FF;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 .site-nav a.active {

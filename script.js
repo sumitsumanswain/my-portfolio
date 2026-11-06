@@ -31,10 +31,6 @@ siteNav.addEventListener("click", (event) => {
   }
 
   setActiveLink(link);
-
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Open menu");
-  siteNav.classList.remove("is-open");
 });
 // change-3 in nav bar active
 const currentLink = [...siteNav.querySelectorAll("a")].find(

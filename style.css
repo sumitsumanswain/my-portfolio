@@ -75,17 +75,20 @@ body {
 }
 
 .site-nav a > span {
+  display: inline-block;
   text-decoration-color: transparent;
   text-underline-offset: 3px;
   transition:
     color 0.25s ease,
-    text-decoration-color 0.25s ease;
+    text-decoration-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .site-nav a > span:hover {
   color: #8C00FF;
   text-decoration: underline;
   text-decoration-color: currentColor;
+  transform: translateX(3px);
 }
 
 .site-nav a.active {
@@ -144,6 +147,20 @@ body {
     background: rgba(21, 19, 17, 0.85);
     color: #f5f2f0;
     cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .menu-toggle:hover,
+  .menu-toggle:focus-visible {
+    border-color: #8c00ff;
+    background: #8c00ff;
+  }
+
+  .menu-toggle:hover {
+    transform: translateY(-2px);
   }
 
   .menu-toggle .menu-icon {
@@ -155,7 +172,6 @@ body {
   }
 
   .site-nav {
-    display: none;
     position: absolute;
     top: 44px;
     right: 0;
@@ -165,15 +181,40 @@ body {
     min-width: 138px;
     padding: 6px;
     border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateX(16px);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 1s ease,
+      transform 1s ease,
+      visibility 0s linear 1s;
   }
 
   .site-nav.is-open {
-    display: flex;
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 1s ease,
+      transform 1s ease,
+      visibility 0s;
   }
 
   .site-nav a {
     padding: 10px 12px;
     font-size: 10px;
+    transition: background-color 0.25s ease;
+  }
+
+  .site-nav a:hover {
+    background-color: #8c00ff;
+  }
+
+  .site-nav a:hover > span {
+    color: #000;
   }
 }
 

@@ -1,0 +1,13 @@
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0), transparent 62%),
+    #151311;
+}
+
+#dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}

@@ -38,6 +38,7 @@ body {
 .brand {
   grid-column: 1;
   grid-row: 1;
+  width: fit-content;
   color: #f5f2f0;
   font-size: 20px;
   font-weight: 700;
@@ -71,6 +72,9 @@ body {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.site-nav a > span {
   text-decoration-color: transparent;
   text-underline-offset: 3px;
   transition:
@@ -78,7 +82,7 @@ body {
     text-decoration-color 0.25s ease;
 }
 
-.site-nav a:hover {
+.site-nav a > span:hover {
   color: #8C00FF;
   text-decoration: underline;
   text-decoration-color: currentColor;
@@ -100,7 +104,7 @@ body {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .brand-name {
+  .brand {
     grid-column: 1;
     font-size: 16px;
   }
@@ -121,7 +125,7 @@ body {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .brand-name {
+  .brand {
     position: static;
     grid-column: 1;
   }

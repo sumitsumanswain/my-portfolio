@@ -15,7 +15,7 @@
   grid-row: 1;
   width: fit-content;
   color: #f5f2f0;
-  font-size: 20px;
+  font-size: 32px;
   font-weight: 700;
   letter-spacing: 0.2px;
   line-height: 1;
@@ -24,7 +24,7 @@
 }
 
 .brand:hover {
-  color: #a9a5a2;
+  color: #8c00ff;
 }
 
 .site-nav {
@@ -74,48 +74,103 @@
   display: none;
 }
 
-@media (max-width: 520px) {
+@media (min-width: 751px) {
+  .site-nav {
+    box-sizing: border-box;
+    width: 430px;
+    height: 50px;
+  }
+
+  .site-nav a {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 10px 10px;
+    font-size: 14px;
+    text-align: center;
+    transition:
+      background-color 0.25s ease,
+      transform 0.2s ease;
+  }
+
+  .site-nav a.active {
+    background-color: #ad82d0;
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus-visible {
+    background-color: #8c00ff;
+    transform: translateY(-2px);
+  }
+
+  .site-nav a > span {
+    position: relative;
+    display: block;
+    padding-bottom: 5px;
+    text-align: center;
+    text-decoration: none;
+    transform: none;
+    transition: color 0.25s ease;
+  }
+
+  .site-nav a > span:hover {
+    text-decoration: none;
+    transform: none;
+  }
+
+  .site-nav a > span::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+  }
+
+  .site-nav a.active > span,
+  .site-nav a:hover > span,
+  .site-nav a:focus-visible > span {
+    color: #000;
+  }
+
+  .site-nav a.active > span::after,
+  .site-nav a:hover > span::after,
+  .site-nav a:focus-visible > span::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 750px) {
   .site-header {
     top: 20px;
     left: 14px;
     right: 14px;
     grid-template-columns: minmax(0, 1fr) auto;
+    z-index: 10;
   }
 
   .brand {
     grid-column: 1;
-    font-size: 16px;
-  }
-
-  .site-nav {
-    grid-column: 2;
-    justify-self: end;
-  }
-
-  .site-nav a {
-    padding: 9px 7px;
-    font-size: 9px;
-  }
-}
-
-@media (max-width: 360px) {
-  .site-header {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .brand {
-    position: static;
-    grid-column: 1;
+    font-size: 20px;
   }
 
   .menu-toggle {
+    position: relative;
+    z-index: 2;
     grid-column: 2;
     grid-row: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     border: 1px solid rgba(245, 242, 240, 0.55);
     border-radius: 8px;
@@ -147,24 +202,32 @@
   }
 
   .site-nav {
-    position: absolute;
-    top: 44px;
+    position: fixed;
+    z-index: 1;
+    top: 0;
     right: 0;
+    bottom: 0;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
-    min-width: 138px;
-    padding: 6px;
-    border-radius: 12px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    gap: 6px;
+    box-sizing: border-box;
+    width: min(320px, 88vw);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 76px 18px 18px;
+    border-radius: 0;
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
     opacity: 0;
-    transform: translateX(16px);
+    transform: translateX(100%);
     visibility: hidden;
     pointer-events: none;
     transition:
-      opacity 1s ease,
-      transform 1s ease,
-      visibility 0s linear 1s;
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
   }
 
   .site-nav.is-open {
@@ -173,21 +236,23 @@
     visibility: visible;
     pointer-events: auto;
     transition:
-      opacity 1s ease,
-      transform 1s ease,
+      opacity 0.25s ease,
+      transform 0.25s ease,
       visibility 0s;
   }
 
   .site-nav a {
-    padding: 10px 12px;
-    font-size: 10px;
+    padding: 14px 16px;
+    font-size: 12px;
     transition: background-color 0.25s ease;
   }
 
+  .site-nav a.active,
   .site-nav a:hover {
     background-color: #8c00ff;
   }
 
+  .site-nav a.active > span,
   .site-nav a:hover > span {
     color: #000;
   }

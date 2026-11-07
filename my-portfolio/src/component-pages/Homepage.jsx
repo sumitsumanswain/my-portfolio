@@ -17,10 +17,24 @@ function HomePage() {
       setActiveHash(window.location.hash || "#home");
     }
 
+    function handleResponsiveNavigation(event) {
+      if (event.type === "keydown" && event.key === "Escape") {
+        setMenuOpen(false);
+      }
+
+      if (event.type === "resize" && window.innerWidth > 750) {
+        setMenuOpen(false);
+      }
+    }
+
     window.addEventListener("hashchange", updateActiveLink);
+    window.addEventListener("keydown", handleResponsiveNavigation);
+    window.addEventListener("resize", handleResponsiveNavigation);
 
     return () => {
       window.removeEventListener("hashchange", updateActiveLink);
+      window.removeEventListener("keydown", handleResponsiveNavigation);
+      window.removeEventListener("resize", handleResponsiveNavigation);
     };
   }, []);
 

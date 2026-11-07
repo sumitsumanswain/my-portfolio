@@ -1,48 +1,80 @@
-import './background.css';
-import './navigation.css'
+
+import { useEffect, useState } from "react";
+import "./background.css";
+import "./navigation.css";
+
+import HomepageBackground from "./background.jsx";
+import menuIcon from "../assets/images/icons/menu-icon.svg";
+
 function HomePage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState(
+    () => window.location.hash || "#home"
+  );
+
+  useEffect(() => {
+    function updateActiveLink() {
+      setActiveHash(window.location.hash || "#home");
+    }
+
+    window.addEventListener("hashchange", updateActiveLink);
+
+    return () => {
+      window.removeEventListener("hashchange", updateActiveLink);
+    };
+  }, []);
+
   return (
-    <>
-      <section className="hero" id="home">
-        <header className="site-header">
-          <a className="brand" href="#home">
-            Sumitdev.
-          </a>
+    <section className="hero" id="home">
+      <header className="site-header">
+        <a className="brand" href="#home">
+          Sumitdev.
+        </a>
 
-          <nav
-            className="site-nav"
-            id="main-navigation"
-            aria-label="Main navigation"
-          >
-            <a className="active" href="#home" aria-current="page">
-              <span>HOME</span>
+        <nav
+          className={`site-nav ${menuOpen ? "is-open" : ""}`}
+          id="main-navigation"
+          aria-label="Main navigation"
+        >
+          {[
+            ["#home", "HOME"],
+            ["#work", "WORK"],
+            ["#about", "ABOUT"],
+            ["#project", "PROJECT"],
+          ].map(([href, label]) => (
+            <a
+              key={href}
+              className={activeHash === href ? "active" : ""}
+              href={href}
+              aria-current={activeHash === href ? "page" : undefined}
+              onClick={() => {
+                setActiveHash(href);
+                setMenuOpen(false);
+              }}
+            >
+              <span>{label}</span>
             </a>
+          ))}
+        </nav>
 
-            <a href="#work">
-              <span>WORK</span>
-            </a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-controls="main-navigation"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          <img
+            className="menu-icon"
+            src={menuIcon}
+            alt=""
+          />
+        </button>
+      </header>
 
-            <a href="#about">
-              <span>ABOUT</span>
-            </a>
-
-            <a href="#project">
-              <span>PROJECT</span>
-            </a>
-          </nav>
-
-          <button className="menu-toggle" type="button">
-            <img
-              src="/images/icons/menu-icon.svg"
-              alt="Menu"
-              className="menu-icon"
-            />
-          </button>
-        </header>
-
-        <canvas id="dots" aria-hidden="true"></canvas>
-      </section>
-    </>
+      <HomepageBackground />
+    </section>
   );
 }
 

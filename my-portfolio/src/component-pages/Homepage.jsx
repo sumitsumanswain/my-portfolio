@@ -6,7 +6,7 @@ import "./navigation.css";
 import HomepageBackground from "./background.jsx";
 import menuIcon from "../assets/images/icons/menu-icon.svg";
 
-function HomePage() {
+function HomePage({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHash, setActiveHash] = useState(
     () => window.location.hash || "#home"
@@ -87,6 +87,7 @@ function HomePage() {
         </button>
       </header>
 
+      {children}
       <HomepageBackground />
     </section>
   );

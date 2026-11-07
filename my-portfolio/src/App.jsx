@@ -1,12 +1,13 @@
 
 import HomePage from "./component-pages/Homepage";
+import HeroText from "./component-pages/Herotext";
 import "./App.css";
 
 function App() {
   return (
-    <>
-      <HomePage />
-    </>
+    <HomePage>
+      <HeroText />
+    </HomePage>
   );
 }
 

@@ -1,12 +1,14 @@
 
 import HomePage from "./component-pages/Homepage";
-import HeroText from "./component-pages/Herotext";
+import HeroLeftSection from "./component-pages/Heroleftsection";
+import HeroRightSection from "./component-pages/Herorightsection";
 import "./App.css";
 
 function App() {
   return (
     <HomePage>
-      <HeroText />
+      <HeroLeftSection />
+      <HeroRightSection />
     </HomePage>
   );
 }

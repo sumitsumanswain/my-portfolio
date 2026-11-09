@@ -1,0 +1,76 @@
+
+import {
+  FaGithub,
+  FaLinkedin,
+  FaInstagram,
+  FaWhatsapp,
+} from "react-icons/fa";
+
+import "./Herorightsection.css";
+
+const socialLinks = [
+  {
+    name: "GitHub",
+    icon: <FaGithub />,
+    url: "https://github.com/yourusername",
+    color: "#24292f",
+    glow: "rgba(255, 255, 255, 0.55)",
+  },
+  {
+    name: "LinkedIn",
+    icon: <FaLinkedin />,
+    url: "https://linkedin.com/in/yourusername",
+    color: "#0a66c2",
+    glow: "rgba(10, 102, 194, 0.75)",
+  },
+  {
+    name: "Instagram",
+    icon: <FaInstagram />,
+    url: "https://instagram.com/yourusername",
+    color: "#e1306c",
+    glow: "rgba(225, 48, 108, 0.75)",
+  },
+  {
+    name: "WhatsApp",
+    icon: <FaWhatsapp />,
+    url: "https://wa.me/91XXXXXXXXXX",
+    color: "#25d366",
+    glow: "rgba(37, 211, 102, 0.75)",
+  },
+];
+
+export default function HeroRightSection() {
+  // Duplicate items for seamless infinite scrolling
+  const scrollingLinks = [...socialLinks, ...socialLinks];
+
+  return (
+    <aside className="social-rail" aria-label="Social media links">
+      <div className="social-rail-viewport">
+        <div className="social-rail-track">
+          {scrollingLinks.map((social, index) => (
+            <a
+              key={`${social.name}-${index}`}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`rail-icon rail-${social.name.toLowerCase()}`}
+              style={{
+                "--brand-color": social.color,
+                "--brand-glow": social.glow,
+              }}
+              aria-label={social.name}
+            >
+              <span className="rail-icon-image">
+                {social.icon}
+              </span>
+
+              <span className="rail-tooltip">
+                {social.name}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </aside>
+  );
+}

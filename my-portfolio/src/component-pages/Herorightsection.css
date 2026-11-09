@@ -1,0 +1,286 @@
+
+/* =================================
+   SOCIAL RAIL - MAIN CONTAINER
+================================= */
+
+.social-rail {
+  position: fixed;
+  z-index: 900;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%);
+}
+
+/* =================================
+   SCROLLING VIEWPORT
+================================= */
+
+.social-rail-viewport {
+  height: 270px;
+  width: 65px;
+  overflow: hidden;
+
+  /* Blur / fade at top and bottom */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+/* =================================
+   VERTICAL AUTO SCROLL
+================================= */
+
+.social-rail-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 0;
+
+  animation: vertical-social-scroll 12s linear infinite;
+}
+
+@keyframes vertical-social-scroll {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Pause scrolling when interacting */
+
+.social-rail:hover .social-rail-track,
+.social-rail:focus-within .social-rail-track {
+  animation-play-state: paused;
+}
+
+/* =================================
+   SOCIAL ICON
+================================= */
+
+.rail-icon {
+  position: relative;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid rgba(196, 160, 244, 0.35);
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: rgba(25, 20, 35, 0.9);
+
+  font-size: 21px;
+  text-decoration: none;
+
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* =================================
+   ICON HOVER EFFECT
+================================= */
+
+.rail-icon:hover,
+.rail-icon:focus-visible {
+  color: #ffffff;
+  background: var(--brand-color);
+
+  border-color: var(--brand-color);
+
+  transform: scale(1.16);
+
+  box-shadow:
+  0 0 8px 2px var(--brand-glow),
+  0 0 18px 4px var(--brand-glow),
+  0 0 30px 6px var(--brand-glow);
+}
+
+/* =================================
+   SOCIAL ICON TOOLTIP
+================================= */
+
+.rail-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+
+  width: max-content;
+  max-width: 200px;            /* NEW: box never grows wider than this */
+  height: auto;
+  padding: 11px 10px;
+
+  border-radius: 10px;
+  background: #25212d;
+  color: var(--brand-color);
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;             
+
+  white-space: normal;          
+  overflow-wrap: break-word;    
+  text-align: center;           
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate(-50%, 8px);
+
+  z-index: 100;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s;
+}
+
+.rail-icon:hover .rail-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0.5s;
+}
+
+.rail-icon:focus-visible .rail-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+/* GitHub tooltip text */
+.rail-icon.rail-github .rail-tooltip {
+  color: #ffffff;
+}
+/* =================================
+   MOBILE RESPONSIVE - 500px
+================================= */
+
+@media (max-width: 500px) {
+  .social-rail {
+    top: auto;
+    bottom: 18px;
+    right: 50%;
+
+    transform: translateX(50%);
+  }
+
+  .social-rail-viewport {
+    width: min(85vw, 340px);
+    height: 65px;
+
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+  }
+
+  .social-rail-track {
+    width: max-content;
+
+    flex-direction: row;
+    align-items: center;
+
+    gap: 22px;
+    padding: 8px 15px;
+
+    animation: horizontal-social-scroll 12s linear infinite;
+  }
+
+  @keyframes horizontal-social-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .rail-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+  }
+
+  /* Tooltip appears above icons on mobile */
+
+  .rail-tooltip {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: 58px;
+
+    transform: translate(-50%, 8px);
+  }
+
+  .rail-tooltip::after {
+    left: 50%;
+    top: 100%;
+
+    transform: translateX(-50%);
+
+    border: 6px solid transparent;
+    border-top-color: var(--brand-color);
+  }
+
+  .rail-icon:hover .rail-tooltip,
+  .rail-icon:focus-visible .rail-tooltip {
+    transform: translate(-50%, 0);
+  }
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .social-rail-track {
+    animation: none;
+  }
+
+  .rail-icon,
+  .rail-tooltip {
+    transition: none;
+  }
+
+  .rail-tooltip {
+    transition-delay: 0s;
+  }
+}

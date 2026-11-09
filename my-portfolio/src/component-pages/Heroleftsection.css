@@ -2,8 +2,8 @@
   position: absolute;
   z-index: 1;
   top: 50%;
-  left: clamp(24px, 9vw, 140px);
-  width: min(760px, calc(100% - 48px));
+  left: clamp(20px, 6vw, 96px);
+  width: min(460px, calc(100% - 48px));
   color: #f5f2f0;
   transform: translateY(-42%);
 }
@@ -11,14 +11,37 @@
 .hero-intro {
   margin-bottom: 14px;
   color: #b9a2d0;
-  font-size: clamp(14px, 1.5vw, 18px);
+  font-size: clamp(13px, 1.3vw, 16px);
   font-weight: 600;
   letter-spacing: 0.22em;
 }
 
+.blinking-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background-color: #b17cf1;
+  box-shadow: 0 0 10px #b58bea;
+  animation: dot-blink 1s ease-in-out infinite;
+}
+
+@keyframes dot-blink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px #b58bea;
+  }
+
+  50% {
+    opacity: 0.2;
+    box-shadow: 0 0 2px #b58bea;
+  }
+}
+
 .hero-name {
   margin: 0;
-  font-size: clamp(38px, 7vw, 82px);
+  font-size: clamp(27px, 4.5vw, 50px);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.08;
@@ -27,7 +50,7 @@
 .hero-role {
   min-height: 1.25em;
   margin: 12px 0 0;
-  font-size: clamp(24px, 4vw, 46px);
+  font-size: clamp(17px, 3.0vw, 30px);
   font-weight: 600;
   line-height: 1.25;
 }
@@ -50,7 +73,7 @@
   max-width: 520px;
   margin-top: 20px;
   color: #c9c4ce;
-  font-size: clamp(15px, 1.7vw, 18px);
+  font-size: clamp(14px, 1.5vw, 16px);
   line-height: 1.7;
 }
 
@@ -63,7 +86,7 @@
   border: 1px solid rgba(196, 160, 244, 0.7);
   border-radius: 999px;
   color: #f5f2f0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -80,7 +103,7 @@
 }
 
 .download-btn span {
-  font-size: 18px;
+  font-size: 16px;
 }
 
 @keyframes cursor-blink {
@@ -91,8 +114,8 @@
 
 @media (max-width: 750px) {
   .hero-left {
-    left: 24px;
-    width: calc(100% - 48px);
+    left: 18px;
+    width: calc(100% - 36px);
     transform: translateY(-35%);
   }
 }

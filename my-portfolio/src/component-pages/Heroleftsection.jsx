@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import "./Herotext.css";
+import "./Heroleftsection.css";
 
 const roles = ["Frontend Developer.", "& AI Prompt Engineer"];
 
-export default function HeroText() {
+export default function HeroLeftSection() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -45,7 +45,10 @@ export default function HeroText() {
 
   return (
     <section className="hero-left">
-      <p className="hero-intro">HELLO, I'M</p>
+      <p className="hero-intro">
+        <span className="blinking-dot"></span>
+        HELLO, I'M
+      </p>
 
       <h1 className="hero-name">SUMIT SMAN SWAIN</h1>
 
@@ -55,7 +58,7 @@ export default function HeroText() {
       </h2>
 
       <p className="hero-description">
-        Creating modern, responsive & beautiful digital experiences.
+        Creating modern, responsive & beautiful Web Designing experiences.
       </p>
 
       <a href="/Sumit-CV.pdf" download className="download-btn">

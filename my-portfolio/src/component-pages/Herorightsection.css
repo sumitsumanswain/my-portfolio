@@ -131,7 +131,7 @@
   width: max-content;
   max-width: 200px;            /* NEW: box never grows wider than this */
   height: auto;
-  padding: 11px 10px;
+  padding: 9px 8px;
 
   border-radius: 10px;
   background: #25212d;
@@ -178,21 +178,20 @@
   color: #ffffff;
 }
 /* =================================
-   MOBILE RESPONSIVE - 500px
+   MOBILE RESPONSIVE - 550px
 ================================= */
 
-@media (max-width: 500px) {
+@media (max-width: 550px) {
   .social-rail {
     top: auto;
     bottom: 18px;
     right: 50%;
-
     transform: translateX(50%);
   }
 
   .social-rail-viewport {
     width: min(85vw, 340px);
-    height: 65px;
+    height: 130px;               /* CHANGED: was 65px, now has room for the tooltip */
 
     -webkit-mask-image: linear-gradient(
       to right,
@@ -201,7 +200,6 @@
       black 88%,
       transparent
     );
-
     mask-image: linear-gradient(
       to right,
       transparent,
@@ -213,9 +211,10 @@
 
   .social-rail-track {
     width: max-content;
+    height: 100%;                /* NEW: fill the taller viewport */
 
     flex-direction: row;
-    align-items: center;
+    align-items: center;       /* CHANGED: icons stay at the bottom */
 
     gap: 22px;
     padding: 8px 15px;
@@ -223,14 +222,16 @@
     animation: horizontal-social-scroll 12s linear infinite;
   }
 
-  @keyframes horizontal-social-scroll {
-    from {
-      transform: translateX(0);
-    }
+  /* NEW: stop scrolling while the user touches/hovers, so the tooltip stays on the icon */
+  .social-rail-track:hover,
+  .social-rail-track:focus-within,
+  .social-rail-track:active {
+    animation-play-state: paused;
+  }
 
-    to {
-      transform: translateX(-50%);
-    }
+  @keyframes horizontal-social-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
   }
 
   .rail-icon {
@@ -240,12 +241,11 @@
   }
 
   /* Tooltip appears above icons on mobile */
-
   .rail-tooltip {
     right: auto;
     left: 50%;
     top: auto;
-    bottom: 58px;
+    bottom: calc(100% + 10px);   /* CHANGED: relative to the icon, not a fixed 58px */
 
     transform: translate(-50%, 8px);
   }
@@ -253,16 +253,19 @@
   .rail-tooltip::after {
     left: 50%;
     top: 100%;
-
     transform: translateX(-50%);
 
     border: 6px solid transparent;
-    border-top-color: var(--brand-color);
+    border-top-color: #25212d;   /* CHANGED: matches the tooltip background */
   }
 
   .rail-icon:hover .rail-tooltip,
-  .rail-icon:focus-visible .rail-tooltip {
+  .rail-icon:focus-visible .rail-tooltip,
+  .rail-icon:active .rail-tooltip {
+    opacity: 1;                  /* NEW: make sure it becomes visible */
+    visibility: visible;
     transform: translate(-50%, 0);
+    transition-delay: 0s;        /* NEW: no 0.5s wait on touch screens */
   }
 }
 

@@ -16,6 +16,9 @@
     border-color 0.2s ease,
     color 0.2s ease,
     transform 0.2s ease;
+  cursor: pointer;
+  font-family: inherit;
+  outline: none;
 }
 
 .about-btn:hover,
@@ -24,4 +27,8 @@
   color: #ffffff;
   background: rgba(111, 43, 196, 0.76);
   transform: translateY(-2px);
+}
+.about-btn:focus-visible {
+  outline: 2px solid #c4a0f4;
+  outline-offset: 4px;
 }

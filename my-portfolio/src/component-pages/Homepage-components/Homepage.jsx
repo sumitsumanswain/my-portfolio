@@ -4,6 +4,7 @@ import "./background.css";
 import "./navigation.css";
 
 import HomepageBackground from "./background.jsx";
+import ProjectCarousel from "./ProjectCarousel.jsx";
 import menuIcon from "../../assets/images/icons/menu-icon.svg";
 import heroDeveloper from "../../assets/images/hero-developer.png";
 
@@ -91,6 +92,8 @@ function HomePage({ children }) {
       <div className="hero-visual" aria-hidden="true">
         <img src={heroDeveloper} alt="" />
       </div>
+
+      <ProjectCarousel />
 
       {children}
       <HomepageBackground />

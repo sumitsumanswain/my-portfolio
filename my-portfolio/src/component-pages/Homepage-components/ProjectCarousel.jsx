@@ -18,6 +18,11 @@ export default function ProjectCarousel({ projects = defaultProjects }) {
 
   return (
     <section className="project-carousel" aria-label="Featured projects">
+      <div className="project-carousel__callout" aria-hidden="true">
+        <span>Project Overview</span>
+        <span className="project-carousel__callout-arrow">→</span>
+      </div>
+
       <div className="project-carousel__viewport">
         <div className="project-carousel__track">
           {scrollingProjects.map((project, index) => (

@@ -13,7 +13,7 @@
   position: absolute;
   z-index: 1;
   top: 53%;
-  left: 58%;
+  left: 63%;
   width: min(54vw, 700px);
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -24,7 +24,10 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 22px 35px rgba(0, 0, 0, 0.3));
+  filter:
+    drop-shadow(0 0 14px rgba(186, 132, 255, 0.28))
+    drop-shadow(0 0 34px rgba(145, 76, 255, 0.24))
+    drop-shadow(0 22px 35px rgba(20, 8, 35, 0.45));
 }
 
 #dots {
@@ -38,7 +41,7 @@
 @media (max-width: 750px) {
   .hero-visual {
     top: 66%;
-    left: 58%;
+    left: 62%;
     width: 132vw;
     opacity: 0.68;
   }

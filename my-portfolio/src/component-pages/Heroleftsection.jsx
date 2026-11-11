@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./Heroleftsection.css";
+import "./About.css";
 
 const roles = ["Frontend Developer.", "& AI Prompt Engineer"];
 
@@ -61,9 +62,15 @@ export default function HeroLeftSection() {
         Creating modern, responsive & beautiful Web Designing experiences.
       </p>
 
-      <a href="/Sumit-CV.pdf" download className="download-btn">
-        Download CV <span>↗</span>
-      </a>
+      <div className="hero-actions">
+        <a href="/Sumit-CV.pdf" download className="download-btn">
+          Download CV <span>↗</span>
+        </a>
+
+        <a href="#about" className="about-btn">
+          ABOUT
+        </a>
+      </div>
     </section>
   );
 }

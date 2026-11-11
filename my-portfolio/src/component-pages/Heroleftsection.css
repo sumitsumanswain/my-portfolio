@@ -95,10 +95,26 @@
     transform 0.2s ease;
 }
 
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.hero-actions .download-btn {
+  margin-top: 0;
+}
+
+
+
+ 
+
 .download-btn:hover,
 .download-btn:focus-visible {
   border-color: #c4a0f4;
-  background-color: rgba(140, 0, 255, 0.22);
+  background-color: rgba(101, 23, 197, 0.656);
   transform: translateY(-2px);
 }
 
@@ -126,6 +142,10 @@
   }
 
   .download-btn {
+    transition: none;
+  }
+
+  .about-btn {
     transition: none;
   }
 }

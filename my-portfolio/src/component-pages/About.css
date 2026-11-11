@@ -1,0 +1,27 @@
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border: 1px solid rgba(181, 139, 234, 0.5);
+  border-radius: 999px;
+  color: #cdb6ed;
+  background: rgba(181, 139, 234, 0.08);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.about-btn:hover,
+.about-btn:focus-visible {
+  border-color: #c4a0f4;
+  color: #ffffff;
+  background: rgba(111, 43, 196, 0.76);
+  transform: translateY(-2px);
+}

@@ -53,9 +53,9 @@ function HomePage({ children }) {
         >
           {[
             ["#home", "HOME"],
-            ["#work", "PROJECTS"],
-            ["#about", "ABOUT"],
-            ["#project", "WORK"],
+            ["#projects", "PROJECTS"],
+            ["#contact", "CONTACT"],
+            ["#work", "WORK"],
           ].map(([href, label]) => (
             <a
               key={href}

@@ -12,6 +12,7 @@ const technologies = [
   "Figma Design",
   "Git",
   "GitHub",
+  "Deployment-AWS",
 ];
 
 const skills = [

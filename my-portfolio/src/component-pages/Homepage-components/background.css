@@ -14,9 +14,10 @@
   z-index: 1;
   top: 53%;
   left: 63%;
-  width: min(54vw, 700px);
+  width: min(34vw, 550px);
   pointer-events: none;
   transform: translate(-50%, -50%);
+  
 }
 
 .hero-visual img {
@@ -28,7 +29,9 @@
     drop-shadow(0 0 14px rgba(186, 132, 255, 0.28))
     drop-shadow(0 0 34px rgba(145, 76, 255, 0.24))
     drop-shadow(0 22px 35px rgba(20, 8, 35, 0.45));
+  margin-bottom: 50px;
 }
+
 
 #dots {
   position: absolute;

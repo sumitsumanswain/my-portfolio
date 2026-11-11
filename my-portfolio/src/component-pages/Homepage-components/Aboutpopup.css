@@ -85,7 +85,7 @@
 
 .about-heading,
 .frontend-heading {
-  color: #14a5ca;
+  color: #b539bd;
   font-size: 27px;
   font-weight: 700;
   margin-bottom: 25px;
@@ -122,7 +122,7 @@
 
   font-size: 14px;
   font-weight: 500;
-  cursor: pointer;
+  cursor: text;
 
   transition: all 0.3s ease;
 }

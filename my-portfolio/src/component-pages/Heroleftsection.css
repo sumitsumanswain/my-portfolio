@@ -82,7 +82,7 @@
   align-items: center;
   gap: 12px;
   margin-top: 30px;
-  padding: 13px 20px;
+  padding: 10px 20px;
   border: 1px solid rgba(196, 160, 244, 0.7);
   border-radius: 999px;
   color: #f5f2f0;
@@ -101,6 +101,12 @@
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 30px;
+}
+
+.hero-actions > a {
+  box-sizing: border-box;
+  width: 150px;
+  justify-content: center;
 }
 
 .hero-actions .download-btn {

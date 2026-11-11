@@ -5,6 +5,7 @@ import "./navigation.css";
 
 import HomepageBackground from "./background.jsx";
 import menuIcon from "../assets/images/icons/menu-icon.svg";
+import heroDeveloper from "../assets/images/hero-developer.png";
 
 function HomePage({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -86,6 +87,10 @@ function HomePage({ children }) {
           />
         </button>
       </header>
+
+      <div className="hero-visual" aria-hidden="true">
+        <img src={heroDeveloper} alt="" />
+      </div>
 
       {children}
       <HomepageBackground />

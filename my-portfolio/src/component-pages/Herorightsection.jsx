@@ -12,14 +12,14 @@ const socialLinks = [
   {
     name: "GitHub",
     icon: <FaGithub />,
-    url: "https://github.com/yourusername",
+    url: "https://github.com/sumitsumanswain",
     color: "#24292f",
     glow: "rgba(255, 255, 255, 0.55)",
   },
   {
     name: "LinkedIn",
     icon: <FaLinkedin />,
-    url: "https://linkedin.com/in/yourusername",
+    url: "https://linkedin.com/in/sumit-swain-9a3164368",
     color: "#0a66c2",
     glow: "rgba(10, 102, 194, 0.75)",
   },

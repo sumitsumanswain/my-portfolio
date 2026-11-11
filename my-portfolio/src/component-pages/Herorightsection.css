@@ -16,8 +16,8 @@
 ================================= */
 
 .social-rail-viewport {
-  height: 270px;
-  width: 65px;
+  height: 300px;
+  width: 100px;
   overflow: hidden;
 
   /* Blur / fade at top and bottom */
@@ -114,9 +114,9 @@
   transform: scale(1.16);
 
   box-shadow:
-  0 0 8px 2px var(--brand-glow),
+  0 0 5px 2px var(--brand-glow),
   0 0 18px 4px var(--brand-glow),
-  0 0 30px 6px var(--brand-glow);
+  0 0 10px 6px var(--brand-glow);
 }
 
 /* =================================

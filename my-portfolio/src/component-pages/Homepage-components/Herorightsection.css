@@ -181,93 +181,102 @@
    MOBILE RESPONSIVE - 550px
 ================================= */
 
-@media (max-width: 550px) {
+
+/* =====================================
+   MOBILE SOCIAL ICONS - TOP POSITION
+===================================== */
+
+@media (max-width: 768px) {
+
   .social-rail {
-    top: auto;
-    bottom: 18px;
-    right: 50%;
-    transform: translateX(50%);
+    position: fixed;
+
+    /* Place social icons inside red marked area */
+    top: 85px;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+
+    transform: translateX(-50%);
+    z-index: 950;
   }
 
   .social-rail-viewport {
-    width: min(85vw, 340px);
-    height: 130px;               /* CHANGED: was 65px, now has room for the tooltip */
+    width: min(300px, 88vw);
+    height: 78px;
+
+    overflow: hidden;
 
     -webkit-mask-image: linear-gradient(
       to right,
       transparent,
-      black 12%,
-      black 88%,
+      black 10%,
+      black 90%,
       transparent
     );
+
     mask-image: linear-gradient(
       to right,
       transparent,
-      black 12%,
-      black 88%,
+      black 10%,
+      black 90%,
       transparent
     );
   }
 
   .social-rail-track {
-    width: max-content;
-    height: 100%;                /* NEW: fill the taller viewport */
-
+    display: flex;
     flex-direction: row;
-    align-items: center;       /* CHANGED: icons stay at the bottom */
+    align-items: center;
+
+    width: max-content;
+    height: 100%;
 
     gap: 22px;
-    padding: 8px 15px;
+    padding: 0 15px;
 
     animation: horizontal-social-scroll 12s linear infinite;
   }
 
-  /* NEW: stop scrolling while the user touches/hovers, so the tooltip stays on the icon */
-  .social-rail-track:hover,
-  .social-rail-track:focus-within,
-  .social-rail-track:active {
+  .social-rail:hover .social-rail-track,
+  .social-rail:focus-within .social-rail-track {
     animation-play-state: paused;
   }
 
   @keyframes horizontal-social-scroll {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
   }
 
   .rail-icon {
     width: 42px;
     height: 42px;
+    flex-shrink: 0;
     font-size: 19px;
   }
 
-  /* Tooltip appears above icons on mobile */
   .rail-tooltip {
-    right: auto;
     left: 50%;
+    bottom: calc(100% + 10px);
     top: auto;
-    bottom: calc(100% + 10px);   /* CHANGED: relative to the icon, not a fixed 58px */
 
     transform: translate(-50%, 8px);
   }
 
-  .rail-tooltip::after {
-    left: 50%;
-    top: 100%;
-    transform: translateX(-50%);
-
-    border: 6px solid transparent;
-    border-top-color: #25212d;   /* CHANGED: matches the tooltip background */
-  }
-
   .rail-icon:hover .rail-tooltip,
-  .rail-icon:focus-visible .rail-tooltip,
-  .rail-icon:active .rail-tooltip {
-    opacity: 1;                  /* NEW: make sure it becomes visible */
+  .rail-icon:focus-visible .rail-tooltip {
+    opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
-    transition-delay: 0s;        /* NEW: no 0.5s wait on touch screens */
+    transition-delay: 0s;
   }
 }
+
 
 /* =================================
    REDUCED MOTION ACCESSIBILITY

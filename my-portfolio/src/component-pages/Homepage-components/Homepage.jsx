@@ -4,8 +4,8 @@ import "./background.css";
 import "./navigation.css";
 
 import HomepageBackground from "./background.jsx";
-import menuIcon from "../assets/images/icons/menu-icon.svg";
-import heroDeveloper from "../assets/images/hero-developer.png";
+import menuIcon from "../../assets/images/icons/menu-icon.svg";
+import heroDeveloper from "../../assets/images/hero-developer.png";
 
 function HomePage({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);

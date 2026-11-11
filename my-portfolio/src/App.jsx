@@ -1,7 +1,7 @@
 
-import HomePage from "./component-pages/Homepage";
-import HeroLeftSection from "./component-pages/Heroleftsection";
-import HeroRightSection from "./component-pages/Herorightsection";
+import HomePage from "./component-pages/Homepage-components/Homepage";
+import HeroLeftSection from "./component-pages/Homepage-components/Heroleftsection";
+import HeroRightSection from "./component-pages/Homepage-components/Herorightsection";
 import "./App.css";
 
 function App() {

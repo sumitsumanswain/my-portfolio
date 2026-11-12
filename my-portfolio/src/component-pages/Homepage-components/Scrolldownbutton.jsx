@@ -1,12 +1,13 @@
 
 import "./Scrolldownbutton.css";
 
-export default function ScrollDownButton() {
+export default function ScrollDownButton({ onClick }) {
   return (
-    <a
-      href="#Services"
+    <button
+      type="button"
       className="scroll-down"
       aria-label="Scroll down to services section"
+      onClick={onClick}
     >
       <span className="scroll-down__line"></span>
 
@@ -35,6 +36,6 @@ export default function ScrollDownButton() {
           />
         </svg>
       </span>
-    </a>
+    </button>
   );
 }

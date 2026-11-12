@@ -12,23 +12,39 @@ import heroDeveloper from "../../assets/images/hero-developer.png";
 
 function HomePage({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [homeScrollEnabled, setHomeScrollEnabled] = useState(
+    () => window.location.hash !== "" && window.location.hash !== "#home"
+  );
+
   const [activeHash, setActiveHash] = useState(
     () => window.location.hash || "#home"
   );
 
+  // Lock scrolling until the user clicks Scroll Down
   useEffect(() => {
-    function updateActiveLink() {
-      setActiveHash(window.location.hash || "#home");
-    }
+    document.body.style.overflow = homeScrollEnabled ? "" : "hidden";
 
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [homeScrollEnabled]);
+
+  // Detect active section
+  useEffect(() => {
     function updateActiveSection() {
       const viewportMiddle = window.innerHeight / 2;
-      const sections = ["home", "Services"]
+
+      const sections = ["home", "Services", "contact"]
         .map((id) => document.getElementById(id))
         .filter(Boolean);
+
       const visibleSection = sections.find((section) => {
         const bounds = section.getBoundingClientRect();
-        return bounds.top <= viewportMiddle && bounds.bottom >= viewportMiddle;
+
+        return (
+          bounds.top <= viewportMiddle &&
+          bounds.bottom >= viewportMiddle
+        );
       });
 
       if (visibleSection) {
@@ -36,29 +52,56 @@ function HomePage({ children }) {
       }
     }
 
-    function handleResponsiveNavigation(event) {
-      if (event.type === "keydown" && event.key === "Escape") {
-        setMenuOpen(false);
-      }
+    function handleHashChange() {
+      const hash = window.location.hash || "#home";
 
-      if (event.type === "resize" && window.innerWidth > 750) {
+      setActiveHash(hash);
+
+      if (hash !== "#home") {
+        setHomeScrollEnabled(true);
+      }
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
         setMenuOpen(false);
       }
     }
 
-    window.addEventListener("hashchange", updateActiveLink);
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    window.addEventListener("keydown", handleResponsiveNavigation);
-    window.addEventListener("resize", handleResponsiveNavigation);
+    function handleResize() {
+      if (window.innerWidth > 750) {
+        setMenuOpen(false);
+      }
+    }
+
+    window.addEventListener("scroll", updateActiveSection, {
+      passive: true,
+    });
+
+    window.addEventListener("hashchange", handleHashChange);
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+
     updateActiveSection();
 
     return () => {
-      window.removeEventListener("hashchange", updateActiveLink);
       window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("keydown", handleResponsiveNavigation);
-      window.removeEventListener("resize", handleResponsiveNavigation);
+      window.removeEventListener("hashchange", handleHashChange);
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
+
+  // Scroll down button action
+  function handleScrollDown() {
+    setHomeScrollEnabled(true);
+    setActiveHash("#Services");
+
+    document.getElementById("Services")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
 
   return (
     <>
@@ -83,9 +126,9 @@ function HomePage({ children }) {
               key={href}
               className={activeHash === href ? "active" : ""}
               href={href}
-              aria-current={activeHash === href ? "page" : undefined}
               onClick={() => {
                 setActiveHash(href);
+                setHomeScrollEnabled(true);
                 setMenuOpen(false);
               }}
             >
@@ -107,18 +150,19 @@ function HomePage({ children }) {
       </header>
 
       <section className="hero" id="home">
-
         <div className="hero-visual" aria-hidden="true">
           <img src={heroDeveloper} alt="" />
         </div>
 
         <ProjectCarousel />
-        <ScrollDownButton />
+
+        <ScrollDownButton onClick={handleScrollDown} />
+
         {children}
+
         <HomepageBackground />
       </section>
 
-      {/* Services Section */}
       <ServicePage />
     </>
   );

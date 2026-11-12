@@ -21,6 +21,21 @@ function HomePage({ children }) {
       setActiveHash(window.location.hash || "#home");
     }
 
+    function updateActiveSection() {
+      const viewportMiddle = window.innerHeight / 2;
+      const sections = ["home", "Services"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const visibleSection = sections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= viewportMiddle && bounds.bottom >= viewportMiddle;
+      });
+
+      if (visibleSection) {
+        setActiveHash(`#${visibleSection.id}`);
+      }
+    }
+
     function handleResponsiveNavigation(event) {
       if (event.type === "keydown" && event.key === "Escape") {
         setMenuOpen(false);
@@ -32,11 +47,14 @@ function HomePage({ children }) {
     }
 
     window.addEventListener("hashchange", updateActiveLink);
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
     window.addEventListener("keydown", handleResponsiveNavigation);
     window.addEventListener("resize", handleResponsiveNavigation);
+    updateActiveSection();
 
     return () => {
       window.removeEventListener("hashchange", updateActiveLink);
+      window.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("keydown", handleResponsiveNavigation);
       window.removeEventListener("resize", handleResponsiveNavigation);
     };

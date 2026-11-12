@@ -4,7 +4,7 @@
 ================================= */
 
 .social-rail {
-  position: fixed;
+  position: absolute;
   z-index: 900;
   top: 50%;
   right: 28px;
@@ -189,7 +189,7 @@
 @media (max-width: 768px) {
 
   .social-rail {
-    position: fixed;
+    position: absolute;
 
     /* Place social icons inside red marked area */
     top: 85px;

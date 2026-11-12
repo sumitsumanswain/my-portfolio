@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import "./background.css";
 import "./navigation.css";
 
+import ServicePage from "./Servicepage-components/Servicepage.jsx";
 import ScrollDownButton from "./Scrolldownbutton.jsx";
 import HomepageBackground from "./background.jsx";
 import ProjectCarousel from "./ProjectCarousel.jsx";
@@ -42,62 +43,63 @@ function HomePage({ children }) {
   }, []);
 
   return (
-    <section className="hero" id="home">
-      <header className="site-header">
-        <a className="brand" href="#home">
-          Sumitdev.
-        </a>
+    <>
+      <section className="hero" id="home">
+        <header className="site-header">
+          <a className="brand" href="#home">
+            Sumitdev.
+          </a>
 
-        <nav
-          className={`site-nav ${menuOpen ? "is-open" : ""}`}
-          id="main-navigation"
-          aria-label="Main navigation"
-        >
-          {[
-            ["#home", "HOME"],
-            ["#Services", "SERVICES"],
-            ["#contact", "CONTACT"],
-          ].map(([href, label]) => (
-            <a
-              key={href}
-              className={activeHash === href ? "active" : ""}
-              href={href}
-              aria-current={activeHash === href ? "page" : undefined}
-              onClick={() => {
-                setActiveHash(href);
-                setMenuOpen(false);
-              }}
-            >
-              <span>{label}</span>
-            </a>
-          ))}
-        </nav>
+          <nav
+            className={`site-nav ${menuOpen ? "is-open" : ""}`}
+            id="main-navigation"
+            aria-label="Main navigation"
+          >
+            {[
+              ["#home", "HOME"],
+              ["#Services", "SERVICES"],
+              ["#contact", "CONTACT"],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                className={activeHash === href ? "active" : ""}
+                href={href}
+                aria-current={activeHash === href ? "page" : undefined}
+                onClick={() => {
+                  setActiveHash(href);
+                  setMenuOpen(false);
+                }}
+              >
+                <span>{label}</span>
+              </a>
+            ))}
+          </nav>
 
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-controls="main-navigation"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <img
-            className="menu-icon"
-            src={menuIcon}
-            alt=""
-          />
-        </button>
-      </header>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-controls="main-navigation"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <img className="menu-icon" src={menuIcon} alt="" />
+          </button>
+        </header>
 
-      <div className="hero-visual" aria-hidden="true">
-        <img src={heroDeveloper} alt="" />
-      </div>
+        <div className="hero-visual" aria-hidden="true">
+          <img src={heroDeveloper} alt="" />
+        </div>
 
-      <ProjectCarousel />
-      <ScrollDownButton />
-      {children}
-      <HomepageBackground />
-    </section>
+        <ProjectCarousel />
+        <ScrollDownButton />
+        {children}
+        <HomepageBackground />
+      </section>
+
+      {/* Services Section */}
+      <ServicePage />
+    </>
   );
 }
 

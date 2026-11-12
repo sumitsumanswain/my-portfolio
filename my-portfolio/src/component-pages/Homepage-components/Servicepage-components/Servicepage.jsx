@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import "./Servicepage.css";
 
@@ -62,7 +62,7 @@ function ServicePage() {
 
   // Update state with native browser View Transition.
   // Falls back to a normal React update when unsupported.
-  function updateWithTransition(callback) {
+  const updateWithTransition = useCallback((callback) => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -78,20 +78,20 @@ function ServicePage() {
     document.startViewTransition(() => {
       flushSync(callback);
     });
-  }
+  }, []);
 
   // Open and close modal using the same transition.
-  function openService(service) {
+  const openService = useCallback((service) => {
     updateWithTransition(() => {
       setSelectedService(service);
     });
-  }
+  }, [updateWithTransition]);
 
-  function closeService() {
+  const closeService = useCallback(() => {
     updateWithTransition(() => {
       setSelectedService(null);
     });
-  }
+  }, [updateWithTransition]);
 
   // Lock background scrolling while modal is open.
   useEffect(() => {
@@ -113,7 +113,7 @@ function ServicePage() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleEscape);
     };
-  }, [selectedService]);
+  }, [selectedService, closeService]);
 
   return (
     <section className="services-section" id="Services">

@@ -1,7 +1,7 @@
  
 .site-header {
-  position: absolute;
-  z-index: 1;
+  position: fixed;
+  z-index: 1001;
   top: 28px;
   left: 20px;
   right: 20px;
@@ -159,6 +159,10 @@
   .brand {
     grid-column: 1;
     font-size: 20px;
+    transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+
   }
 
   .menu-toggle {

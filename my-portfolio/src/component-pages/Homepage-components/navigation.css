@@ -2,7 +2,7 @@
 .site-header {
   position: fixed;
   z-index: 1001;
-  top: 28px;
+  top: 42px;
   left: 20px;
   right: 20px;
   display: grid;
@@ -35,13 +35,15 @@
   gap: 2px;
   padding: 4px;
   border-radius: 999px;
-  background: #d3cbc8;
+  background: rgba(15, 6, 24, 0.92);
+  border: 1px solid #64139c;
+  box-shadow: 0 0 18px rgba(130, 0, 255, 0.3);
 }
 
 .site-nav a {
   padding: 11px 22px;
   border-radius: 999px;
-  color: #282522;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
@@ -67,7 +69,8 @@
 }
 
 .site-nav a.active {
-  background: #9c9295;
+  background: linear-gradient(110deg, #d500ff, #7a00ff);
+  box-shadow: 0 0 18px rgba(196, 0, 255, 0.75);
 }
 
 .menu-toggle {
@@ -77,8 +80,8 @@
 @media (min-width: 751px) {
   .site-nav {
     box-sizing: border-box;
-    width: 430px;
-    height: 50px;
+    width: 455px;
+    height: 60px;
   }
 
   .site-nav a {
@@ -96,7 +99,7 @@
   }
 
   .site-nav a.active {
-    background-color: #ad82d0;
+    background: linear-gradient(110deg, #d500ff, #7a00ff);
   }
 
   .site-nav a:hover,

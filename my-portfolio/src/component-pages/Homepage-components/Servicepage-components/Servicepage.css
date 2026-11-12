@@ -1,7 +1,7 @@
 
-/* ================================
+/* =================================
    SERVICES SECTION
-================================ */
+================================= */
 
 .services-section {
   width: 100%;
@@ -21,7 +21,9 @@
   margin: 0 auto;
 }
 
-/* Heading */
+/* =================================
+   SERVICES HEADING
+================================= */
 
 .services-heading {
   position: relative;
@@ -65,7 +67,9 @@
   opacity: 0.9;
 }
 
-/* Services Grid */
+/* =================================
+   SERVICES GRID
+================================= */
 
 .services-grid {
   display: grid;
@@ -73,7 +77,9 @@
   gap: 32px;
 }
 
-/* Service Card */
+/* =================================
+   SERVICE CARD
+================================= */
 
 .service-card {
   position: relative;
@@ -81,42 +87,63 @@
   padding: 42px 30px;
   min-height: 355px;
   border-radius: 27px;
-  background: linear-gradient(145deg, #10091c, #08050d);
+
+  background: linear-gradient(
+    145deg,
+    #10091c,
+    #08050d
+  );
+
   border: 2px solid #9a1cff;
+
   box-shadow:
     0 0 15px rgba(154, 28, 255, 0.85),
     0 0 42px rgba(109, 0, 255, 0.42),
     inset 0 0 24px rgba(151, 27, 255, 0.08);
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   transition:
     transform 0.4s ease,
     box-shadow 0.4s ease,
     border-color 0.4s ease,
     background 0.4s ease;
+
   overflow: hidden;
 }
 
 .service-card:hover {
   transform: translateY(-8px);
   border-color: #d052ff;
-  background: linear-gradient(145deg, #160b25, #0b0612);
+
+  background: linear-gradient(
+    145deg,
+    #160b25,
+    #0b0612
+  );
+
   box-shadow:
     0 0 20px rgba(193, 52, 255, 0.95),
     0 0 55px rgba(109, 0, 255, 0.58),
     inset 0 0 30px rgba(151, 27, 255, 0.12);
 }
 
-/* Icon */
+/* =================================
+   SERVICE ICON
+================================= */
 
 .service-icon {
   font-size: 43px;
   font-weight: 700;
   color: #a100ff;
   margin-bottom: 26px;
-  text-shadow: 0 0 14px rgba(161, 0, 255, 0.9);
+
+  text-shadow:
+    0 0 14px rgba(161, 0, 255, 0.9);
+
   transition: transform 0.4s ease;
 }
 
@@ -124,7 +151,9 @@
   transform: scale(1.2) rotate(-5deg);
 }
 
-/* Card Title */
+/* =================================
+   CARD TITLE
+================================= */
 
 .service-card h2 {
   font-size: 25px;
@@ -133,7 +162,9 @@
   margin-bottom: 22px;
 }
 
-/* Description */
+/* =================================
+   CARD DESCRIPTION
+================================= */
 
 .service-description {
   font-size: 15px;
@@ -143,21 +174,31 @@
   margin-bottom: 25px;
 }
 
-/* Read More Button */
+/* =================================
+   READ MORE BUTTON
+================================= */
 
 .service-button {
   border: none;
   outline: none;
   padding: 15px 34px;
   border-radius: 50px;
-  background: linear-gradient(110deg, #d500ff, #5b00ff);
+
+  background: linear-gradient(
+    110deg,
+    #d500ff,
+    #5b00ff
+  );
+
   color: #ffffff;
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
+
   box-shadow:
     0 0 14px rgba(206, 0, 255, 0.7),
     0 8px 22px rgba(80, 0, 255, 0.38);
+
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -166,6 +207,7 @@
 
 .service-button:hover {
   transform: translateY(-4px) scale(1.04);
+
   box-shadow:
     0 0 20px rgba(224, 59, 255, 0.9),
     0 10px 30px rgba(80, 0, 255, 0.55);
@@ -177,26 +219,31 @@
 
 .service-button:focus-visible,
 .service-modal-close:focus-visible {
-  outline: 3px solid #8d31ce;
+  outline: 3px solid #a100ff;
   outline-offset: 4px;
 }
 
-/* ================================
-   SERVICE DETAILS MODAL
-================================ */
+/* =================================
+   SERVICE MODAL OVERLAY
+================================= */
 
 .service-modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
   padding: 20px;
-  background: rgba(19, 10, 28, 0.75);
-  backdrop-filter: blur(8px);
+
+  background: rgba(5, 0, 12, 0.85);
+  backdrop-filter: blur(12px);
+
   display: flex;
   justify-content: center;
   align-items: center;
-  animation: modalFadeIn 0.3s ease;
 }
+
+/* =================================
+   SERVICE MODAL
+================================= */
 
 .service-modal {
   position: relative;
@@ -206,20 +253,39 @@
   overflow-y: auto;
   padding: 50px;
   border-radius: 25px;
-  background: #ffffff;
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
-  animation: modalSlideUp 0.4s ease;
+
+  background: linear-gradient(
+    145deg,
+    #160b25,
+    #08050d
+  );
+
+  border: 1px solid #a100ff;
+
+  box-shadow:
+    0 0 20px rgba(161, 0, 255, 0.5),
+    0 0 50px rgba(109, 0, 255, 0.25);
+
+  /* Native View Transition */
+  view-transition-name: service-modal;
 }
+
+/* =================================
+   MODAL CLOSE BUTTON
+================================= */
 
 .service-modal-close {
   position: absolute;
   top: 15px;
   right: 22px;
+
   border: none;
   background: transparent;
-  color: #e91e83;
+
+  color: #d000ff;
   font-size: 35px;
   cursor: pointer;
+
   transition: transform 0.3s ease;
 }
 
@@ -227,14 +293,21 @@
   transform: rotate(90deg);
 }
 
+/* =================================
+   MODAL CONTENT
+================================= */
+
 .service-modal-icon {
   font-size: 45px;
-  color: #e91e83;
+  color: #a100ff;
   margin-bottom: 15px;
+
+  text-shadow:
+    0 0 15px rgba(161, 0, 255, 0.7);
 }
 
 .service-modal-label {
-  color: #e91e83;
+  color: #d000ff;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 3px;
@@ -242,27 +315,32 @@
 
 .service-modal h2 {
   font-size: 32px;
-  color: #171323;
+  color: #ffffff;
   margin: 12px 0 18px;
 }
 
 .service-modal-description {
-  color: #6e6875;
+  color: #c4b8d0;
   font-size: 16px;
   line-height: 1.8;
   margin-bottom: 28px;
 }
 
 .service-modal h3 {
-  color: #171323;
+  color: #ffffff;
   font-size: 21px;
   margin-bottom: 18px;
 }
+
+/* =================================
+   SERVICE FEATURES
+================================= */
 
 .service-features {
   list-style: none;
   padding: 0;
   margin: 0 0 30px;
+
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 15px;
@@ -272,12 +350,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #51475a;
+
+  color: #e4d8ee;
   font-size: 14px;
 }
 
 .feature-check {
-  color: #e91e83;
+  color: #d000ff;
   font-size: 19px;
   font-weight: 800;
 }
@@ -286,31 +365,53 @@
   margin-top: 5px;
 }
 
-/* Animations */
+/* =================================
+   NATIVE VIEW TRANSITIONS
+================================= */
+
+/* Prevent the entire page from cross-fading. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Modal opening animation */
+::view-transition-new(service-modal) {
+  animation: modalFadeIn 350ms ease-out both;
+}
+
+/* Modal closing animation */
+::view-transition-old(service-modal) {
+  animation: modalFadeOut 250ms ease-in both;
+}
 
 @keyframes modalFadeIn {
   from {
     opacity: 0;
+    transform: translateY(25px) scale(0.94);
   }
-  to {
-    opacity: 1;
-  }
-}
 
-@keyframes modalSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(0.96);
-  }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-/* ================================
+@keyframes modalFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+}
+
+/* =================================
    RESPONSIVE DESIGN
-================================ */
+================================= */
 
 @media (max-width: 950px) {
   .services-grid {
@@ -319,6 +420,11 @@
 
   .services-section {
     padding: 90px 5%;
+  }
+
+  .services-heading::before,
+  .services-heading::after {
+    display: none;
   }
 }
 
@@ -359,14 +465,14 @@
   }
 }
 
-/* Reduced motion accessibility */
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .service-card,
   .service-icon,
-  .service-button,
-  .service-modal,
-  .service-modal-overlay {
+  .service-button {
     animation: none;
     transition: none;
   }
@@ -374,5 +480,10 @@
   .service-card:hover,
   .service-button:hover {
     transform: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

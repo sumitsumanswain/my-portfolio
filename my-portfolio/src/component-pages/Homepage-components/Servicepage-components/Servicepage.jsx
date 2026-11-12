@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import "./Servicepage.css";
 
 const services = [
@@ -59,20 +60,57 @@ const services = [
 function ServicePage() {
   const [selectedService, setSelectedService] = useState(null);
 
+  // Update state with native browser View Transition.
+  // Falls back to a normal React update when unsupported.
+  function updateWithTransition(callback) {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      !document.startViewTransition ||
+      reducedMotion
+    ) {
+      callback();
+      return;
+    }
+
+    document.startViewTransition(() => {
+      flushSync(callback);
+    });
+  }
+
+  // Open and close modal using the same transition.
+  function openService(service) {
+    updateWithTransition(() => {
+      setSelectedService(service);
+    });
+  }
+
+  function closeService() {
+    updateWithTransition(() => {
+      setSelectedService(null);
+    });
+  }
+
+  // Lock background scrolling while modal is open.
   useEffect(() => {
+    if (!selectedService) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
     function handleEscape(event) {
       if (event.key === "Escape") {
-        setSelectedService(null);
+        closeService();
       }
     }
 
-    if (selectedService) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleEscape);
-    }
+    window.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleEscape);
     };
   }, [selectedService]);
@@ -80,17 +118,24 @@ function ServicePage() {
   return (
     <section className="services-section" id="Services">
       <div className="services-container">
+
+        {/* Services Heading */}
         <div className="services-heading">
           <span>MY</span>{" "}
-          <span className="services-heading-highlight">Services</span>
-          <p>
-            What I can do for you
-          </p>
+          <span className="services-heading-highlight">
+            Services
+          </span>
+
+          <p>What I can do for you</p>
         </div>
 
+        {/* Services Cards */}
         <div className="services-grid">
           {services.map((service) => (
-            <article className="service-card" key={service.id}>
+            <article
+              className="service-card"
+              key={service.id}
+            >
               <div className="service-icon">
                 {service.icon}
               </div>
@@ -104,7 +149,7 @@ function ServicePage() {
               <button
                 className="service-button"
                 type="button"
-                onClick={() => setSelectedService(service)}
+                onClick={() => openService(service)}
               >
                 Read More
                 <span aria-hidden="true"> →</span>
@@ -114,12 +159,13 @@ function ServicePage() {
         </div>
       </div>
 
+      {/* Service Details Modal */}
       {selectedService && (
         <div
           className="service-modal-overlay"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
-              setSelectedService(null);
+              closeService();
             }
           }}
         >
@@ -128,12 +174,13 @@ function ServicePage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="service-modal-title"
+            aria-describedby="service-modal-description"
           >
             <button
               className="service-modal-close"
               type="button"
               aria-label="Close service details"
-              onClick={() => setSelectedService(null)}
+              onClick={closeService}
             >
               ×
             </button>
@@ -150,7 +197,10 @@ function ServicePage() {
               {selectedService.title}
             </h2>
 
-            <p className="service-modal-description">
+            <p
+              className="service-modal-description"
+              id="service-modal-description"
+            >
               {selectedService.details}
             </p>
 
@@ -159,7 +209,9 @@ function ServicePage() {
             <ul className="service-features">
               {selectedService.features.map((feature) => (
                 <li key={feature}>
-                  <span className="feature-check">✓</span>
+                  <span className="feature-check">
+                    ✓
+                  </span>
                   {feature}
                 </li>
               ))}
@@ -168,7 +220,7 @@ function ServicePage() {
             <button
               className="service-button modal-done-button"
               type="button"
-              onClick={() => setSelectedService(null)}
+              onClick={closeService}
             >
               Got It
             </button>

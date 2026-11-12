@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import amazonClone from "../../assets/images/Amazone-clone.png";
 import calculator from "../../assets/images/calculator.png";
 import chatBot from "../../assets/images/chat-bot-clone.png";
-import rockPaperScissors from "../../assets/images/Rock Paper Scissors Dashboard.png";
+import rockPaperScissors from "../../assets/images/Rock-paper-scissors.png";
 import youtubeClone from "../../assets/images/youtube-clone.png";
 
 import "./ProjectCarousel.css";

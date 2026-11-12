@@ -77,7 +77,7 @@ export default function HeroLeftSection() {
             className="about-btn"
             onClick={() => setIsAboutOpen(true)}
           >
-            ABOUT 
+            ABOUT
           </button>
         </div>
       </section>

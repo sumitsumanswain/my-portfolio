@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import "./background.css";
 import "./navigation.css";
 
+import ScrollDownButton from "./Scrolldownbutton.jsx";
 import HomepageBackground from "./background.jsx";
 import ProjectCarousel from "./ProjectCarousel.jsx";
 import menuIcon from "../../assets/images/icons/menu-icon.svg";
@@ -54,8 +55,8 @@ function HomePage({ children }) {
         >
           {[
             ["#home", "HOME"],
-            ["#contact", "CONTACT"],
             ["#Services", "SERVICES"],
+            ["#contact", "CONTACT"],
           ].map(([href, label]) => (
             <a
               key={href}
@@ -93,7 +94,7 @@ function HomePage({ children }) {
       </div>
 
       <ProjectCarousel />
-
+      <ScrollDownButton />
       {children}
       <HomepageBackground />
     </section>

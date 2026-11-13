@@ -238,10 +238,23 @@
   box-shadow: 0 0 30px rgba(211, 64, 255, 0.8);
 }
 
-.contact-success {
+.contact-status {
   margin-top: 12px;
-  color: #dca2ff;
   font-size: 13px;
+}
+
+.contact-success,
+.contact-sending {
+  color: #dca2ff;
+}
+
+.contact-error {
+  color: #ff9fbd;
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 
 @keyframes contactFloat {
@@ -274,4 +287,18 @@
 @media (prefers-reduced-motion: reduce) {
   .contact-float,
   .contact-orbit { animation: none; }
+}
+
+.contact-form button {
+  cursor: pointer;
+}
+
+.contact-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.contact-status {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }

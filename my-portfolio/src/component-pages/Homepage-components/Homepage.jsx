@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import "./background.css";
 import "./navigation.css";
 
+import ModernScroller from "./Modernscroller.jsx";
 import ScrollDownButton from "./Scrolldownbutton.jsx";
 import HomepageBackground from "./background.jsx";
 import ProjectCarousel from "./ProjectCarousel.jsx";
@@ -228,6 +229,11 @@ function HomePage({ children }) {
           <img className="menu-icon" src={menuIcon} alt="" />
         </button>
       </header>
+
+      <ModernScroller
+        sections={["home", "Services", "contact"]}
+        position="right"
+      />
 
       {/* HERO SECTION */}
       <section className="hero" id="home">

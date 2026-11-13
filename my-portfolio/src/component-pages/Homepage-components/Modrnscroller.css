@@ -1,0 +1,158 @@
+
+/* MODERN REUSABLE SCROLLER */
+
+.modern-scroller {
+  position: fixed;
+  top: 50%;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+
+  padding: 14px 10px;
+
+  border: 1px solid rgba(190, 90, 255, 0.35);
+  border-radius: 30px;
+
+  background: rgba(15, 5, 25, 0.85);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 0 25px rgba(161, 0, 255, 0.2);
+
+  transform: translateY(-50%);
+}
+
+.modern-scroller.right {
+  right: 22px;
+  left: auto;
+}
+
+.modern-scroller.left {
+  left: 22px;
+  right: auto;
+}
+
+/* ARROWS */
+
+.scroller-arrow {
+  width: 30px;
+  height: 30px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #fff;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.scroller-arrow:hover:not(:disabled) {
+  color: #d500ff;
+  background: rgba(161, 0, 255, 0.2);
+  transform: scale(1.15);
+}
+
+.scroller-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* TRACK */
+
+.scroller-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+/* DOTS */
+
+.scroller-dot {
+  width: 7px;
+  height: 7px;
+
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.35);
+
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.scroller-dot:hover {
+  background: #d500ff;
+  transform: scale(1.3);
+}
+
+.scroller-dot.active {
+  height: 28px;
+
+  background: linear-gradient(
+    180deg,
+    #d500ff,
+    #7900ff
+  );
+
+  box-shadow: 0 0 15px #a100ff;
+}
+
+/* COUNT */
+
+.scroller-count {
+  color: #d9b3ff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+  .modern-scroller {
+    gap: 10px;
+    padding: 10px 7px;
+  }
+
+  .modern-scroller.right {
+    right: 10px;
+  }
+
+  .modern-scroller.left {
+    left: 10px;
+  }
+
+  .scroller-arrow {
+    width: 25px;
+    height: 25px;
+    font-size: 17px;
+  }
+
+  .scroller-track {
+    gap: 10px;
+  }
+
+  .scroller-dot.active {
+    height: 22px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .modern-scroller *,
+  .modern-scroller *::before,
+  .modern-scroller *::after {
+    transition: none !important;
+  }
+}

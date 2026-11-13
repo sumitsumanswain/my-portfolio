@@ -1,12 +1,14 @@
 
 import "./Scrolldownbutton.css";
 
-export default function ScrollDownButton({ onClick }) {
+export default function ScrollDownButton({ onClick, isLocked }) {
   return (
     <button
       type="button"
-      className="scroll-down"
+      className={`scroll-down ${isLocked ? "is-locked" : ""}`}
       aria-label="Scroll down to services section"
+      aria-disabled={isLocked}
+      disabled={isLocked}
       onClick={onClick}
     >
       <span className="scroll-down__line"></span>

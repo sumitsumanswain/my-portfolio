@@ -487,3 +487,24 @@
     animation: none !important;
   }
 }
+
+/* GLOBAL SCROLL CONTROL */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Homepage initial lock and modal lock */
+
+html.homepage-scroll-locked,
+html.service-modal-open {
+  overflow: hidden;
+}
+
+/* Respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -93,13 +93,13 @@ function ServicePage() {
     });
   }, [updateWithTransition]);
 
+  
+  
   // Lock background scrolling while modal is open.
   useEffect(() => {
     if (!selectedService) return;
 
-    const previousOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("service-modal-open");
 
     function handleEscape(event) {
       if (event.key === "Escape") {
@@ -110,10 +110,11 @@ function ServicePage() {
     window.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.documentElement.classList.remove("service-modal-open");
       window.removeEventListener("keydown", handleEscape);
     };
   }, [selectedService, closeService]);
+
 
   return (
     <section className="services-section" id="Services">

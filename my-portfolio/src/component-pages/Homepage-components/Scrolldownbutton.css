@@ -1,32 +1,21 @@
 
-/* =================================
-   SCROLL DOWN BUTTON
-================================= */
+/* SCROLL DOWN BUTTON */
 
 .scroll-down {
   position: absolute;
-
   left: 50%;
   bottom: -25px;
-
   transform: translateX(-50%);
-
   width: 82px;
   height: 104px;
-
   display: flex;
   justify-content: center;
-
   z-index: 30;
+  cursor: pointer;
 
-  text-decoration: none;
-
-  /* Vertical glass outline */
   border: 1px solid rgba(214, 186, 255, 0.65);
   border-top: none;
-
   border-radius: 30px;
-
   background: rgba(181, 139, 234, 0.035);
 
   backdrop-filter: blur(5px);
@@ -34,17 +23,16 @@
 
   transition:
     border-color 0.3s ease,
-    background 0.3s ease;
+    background 0.3s ease,
+    opacity 0.3s ease;
 }
 
 /* CIRCLE BUTTON */
 
 .scroll-down__circle {
   position: absolute;
-
   top: 0;
   left: 50%;
-
   width: 60px;
   height: 60px;
 
@@ -55,7 +43,6 @@
   transform: translate(-50%, -5%);
 
   color: white;
-
   border: 2px solid rgba(230, 200, 255, 0.9);
   border-radius: 50%;
 
@@ -121,9 +108,20 @@
   }
 }
 
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
+/* LOCK BUTTON DURING AUTO SCROLL */
+
+.scroll-down.is-locked,
+.scroll-down:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.scroll-down.is-locked .scroll-down__circle {
+  animation: none;
+}
+
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 750px) {
   .scroll-down {

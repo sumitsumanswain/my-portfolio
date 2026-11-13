@@ -1,5 +1,4 @@
-
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import "./background.css";
 import "./navigation.css";
@@ -12,217 +11,312 @@ import ProjectCarousel from "./ProjectCarousel.jsx";
 import menuIcon from "../../assets/images/icons/menu-icon.svg";
 import heroDeveloper from "../../assets/images/hero-developer.png";
 
+const SECTION_IDS = ["home", "Services", "contact"];
+const SCROLL_KEYS = new Set([
+  " ",
+  "ArrowDown",
+  "ArrowUp",
+  "PageDown",
+  "PageUp",
+  "Home",
+  "End",
+]);
+
+function getSectionIdFromHash() {
+  const hash = window.location.hash.replace("#", "");
+
+  return SECTION_IDS.includes(hash) ? hash : "home";
+}
+
+function isEditableTarget(target) {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+  );
+}
+
 function HomePage({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
-
   const [homeScrollEnabled, setHomeScrollEnabled] = useState(
-    () =>
-      window.location.hash !== "" &&
-      window.location.hash !== "#home"
+    () => getSectionIdFromHash() !== "home"
   );
-
   const [activeHash, setActiveHash] = useState(
-    () => window.location.hash || "#home"
+    () => `#${getSectionIdFromHash()}`
   );
-
   const [isScrolling, setIsScrolling] = useState(false);
 
   const scrollingRef = useRef(false);
+  const scrollCleanupRef = useRef(null);
 
-  // HOMEPAGE SCROLL LOCK
-  useEffect(() => {
-    document.documentElement.classList.toggle(
-      "homepage-scroll-locked",
-      !homeScrollEnabled
+  const updateActiveHash = useCallback((sectionId) => {
+    const nextHash = `#${sectionId}`;
+
+    setActiveHash((currentHash) =>
+      currentHash === nextHash ? currentHash : nextHash
     );
-
-    return () => {
-      document.documentElement.classList.remove(
-        "homepage-scroll-locked"
-      );
-    };
-  }, [homeScrollEnabled]);
-
-  // ACTIVE SECTION DETECTION
-  useEffect(() => {
-    function updateActiveSection() {
-      const viewportMiddle = window.innerHeight / 2;
-
-      const sections = ["home", "Services", "contact"]
-        .map((id) => document.getElementById(id))
-        .filter(Boolean);
-
-      const visibleSection = sections.find((section) => {
-        const bounds = section.getBoundingClientRect();
-
-        return (
-          bounds.top <= viewportMiddle &&
-          bounds.bottom >= viewportMiddle
-        );
-      });
-
-      if (visibleSection) {
-        setActiveHash(`#${visibleSection.id}`);
-      }
-    }
-
-    function handleHashChange() {
-      const hash = window.location.hash || "#home";
-
-      setActiveHash(hash);
-
-      if (hash !== "#home") {
-        setHomeScrollEnabled(true);
-      }
-    }
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
-    }
-
-    function handleResize() {
-      if (window.innerWidth > 750) {
-        setMenuOpen(false);
-      }
-    }
-
-    window.addEventListener("scroll", updateActiveSection, {
-      passive: true,
-    });
-
-    window.addEventListener("hashchange", handleHashChange);
-    window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("resize", handleResize);
-
-    updateActiveSection();
-
-    return () => {
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("hashchange", handleHashChange);
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("resize", handleResize);
-    };
   }, []);
 
-  // COMMON SMOOTH SCROLL FUNCTION
-  function scrollToTarget(target) {
-    if (!target) return;
+  const updateUrlHash = useCallback((sectionId) => {
+    const nextHash = `#${sectionId}`;
 
-    setHomeScrollEnabled(true);
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, "", nextHash);
+    }
+  }, []);
 
-    requestAnimationFrame(() => {
+  const finishScrolling = useCallback(() => {
+    scrollCleanupRef.current?.();
+    scrollCleanupRef.current = null;
+    scrollingRef.current = false;
+    setIsScrolling(false);
+  }, []);
+
+  const scrollToSection = useCallback(
+    (sectionId) => {
+      const target = document.getElementById(sectionId);
+
+      if (!target) {
+        console.error(`Section with id="${sectionId}" not found.`);
+        return false;
+      }
+
+      if (scrollingRef.current) return false;
+
+      scrollingRef.current = true;
+      setIsScrolling(true);
+      setMenuOpen(false);
+      setHomeScrollEnabled(true);
+      updateActiveHash(sectionId);
+      updateUrlHash(sectionId);
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const finish = () => {
+        finishScrolling();
+
+        if (sectionId === "home" && window.scrollY <= 2) {
+          setHomeScrollEnabled(false);
+          updateActiveHash("home");
+          updateUrlHash("home");
+        }
+      };
+
+      if (reducedMotion) {
+        target.scrollIntoView({ block: "start" });
+        finish();
+        return true;
+      }
+
+      let fallbackTimer;
+      let stopTimer;
+      let settled = false;
+
+      const cleanup = () => {
+        if (settled) return;
+
+        settled = true;
+        window.clearTimeout(fallbackTimer);
+        window.clearTimeout(stopTimer);
+        window.removeEventListener("scroll", handleScroll);
+        document.removeEventListener("scrollend", handleScrollEnd);
+      };
+
+      const complete = () => {
+        cleanup();
+        finish();
+      };
+
+      const handleScroll = () => {
+        window.clearTimeout(stopTimer);
+        stopTimer = window.setTimeout(() => {
+          // Smooth scrolling can be interrupted by a wheel, touch, or
+          // trackpad gesture. Treat a quiet scroll stream as completion so
+          // the navigation lock can never remain stuck.
+          complete();
+        }, 120);
+      };
+
+      const handleScrollEnd = () => complete();
+
+      scrollCleanupRef.current = cleanup;
+      window.addEventListener("scroll", handleScroll, {
+        passive: true,
+      });
+
+      if ("onscrollend" in document) {
+        document.addEventListener("scrollend", handleScrollEnd, {
+          once: true,
+        });
+      }
+
+      fallbackTimer = window.setTimeout(complete, 12000);
+
       requestAnimationFrame(() => {
         target.scrollIntoView({
           behavior: "smooth",
           block: "start",
         });
-      });
-    });
-  }
 
-  // SCROLL DOWN BUTTON ACTION
-  function handleScrollDown() {
-    if (scrollingRef.current) return;
-
-    const services = document.getElementById("Services");
-
-    if (!services) {
-      console.error('Services section id="Services" not found.');
-      return;
-    }
-
-    scrollingRef.current = true;
-    setIsScrolling(true);
-
-    setActiveHash("#Services");
-    setMenuOpen(false);
-    setHomeScrollEnabled(true);
-
-    let stopTimer;
-    let fallbackTimer;
-    let finished = false;
-
-    function finishScrolling() {
-      if (finished) return;
-
-      finished = true;
-
-      clearTimeout(stopTimer);
-      clearTimeout(fallbackTimer);
-
-      window.removeEventListener("scroll", handleScroll);
-      document.removeEventListener("scrollend", finishScrolling);
-
-      scrollingRef.current = false;
-      setIsScrolling(false);
-    }
-
-    function handleScroll() {
-      clearTimeout(stopTimer);
-
-      stopTimer = window.setTimeout(() => {
-        finishScrolling();
-      }, 200);
-    }
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
-    document.addEventListener("scrollend", finishScrolling, {
-      once: true,
-    });
-
-    fallbackTimer = window.setTimeout(() => {
-      finishScrolling();
-    }, 12000);
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        services.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-
-        if (
-          Math.abs(services.getBoundingClientRect().top) < 3
-        ) {
-          finishScrolling();
+        if (Math.abs(target.getBoundingClientRect().top) <= 3) {
+          complete();
         }
       });
-    });
-  }
 
-  // MODERN SCROLLER NAVIGATION
-  function handleScrollerNavigation(sectionId) {
-    const target = document.getElementById(sectionId);
+      return true;
+    },
+    [finishScrolling, updateActiveHash, updateUrlHash]
+  );
 
-    if (!target) {
-      console.error(`Section with id="${sectionId}" not found.`);
-      return;
+  // Lock wheel, touch, and keyboard scrolling while the hero is locked.
+  useEffect(() => {
+    const root = document.documentElement;
+    const body = document.body;
+    const isLocked = !homeScrollEnabled;
+
+    root.classList.toggle("homepage-scroll-locked", isLocked);
+    body.classList.toggle("homepage-scroll-locked", isLocked);
+
+    if (!isLocked) {
+      return () => {
+        root.classList.remove("homepage-scroll-locked");
+        body.classList.remove("homepage-scroll-locked");
+      };
     }
 
-    setHomeScrollEnabled(true);
-    setActiveHash(`#${sectionId}`);
-    setMenuOpen(false);
+    const preventWheelAndTouch = (event) => event.preventDefault();
+    const preventKeyboardScroll = (event) => {
+      if (
+        SCROLL_KEYS.has(event.key) &&
+        !isEditableTarget(event.target)
+      ) {
+        event.preventDefault();
+      }
+    };
 
-    scrollToTarget(target);
+    window.addEventListener("wheel", preventWheelAndTouch, {
+      passive: false,
+    });
+    window.addEventListener("touchmove", preventWheelAndTouch, {
+      passive: false,
+    });
+    window.addEventListener("keydown", preventKeyboardScroll, {
+      passive: false,
+    });
+
+    return () => {
+      root.classList.remove("homepage-scroll-locked");
+      body.classList.remove("homepage-scroll-locked");
+      window.removeEventListener("wheel", preventWheelAndTouch);
+      window.removeEventListener("touchmove", preventWheelAndTouch);
+      window.removeEventListener("keydown", preventKeyboardScroll);
+    };
+  }, [homeScrollEnabled]);
+
+  // Keep section state in sync and re-lock only after reaching the top.
+  useEffect(() => {
+    const updateFromScroll = () => {
+      const viewportMiddle = window.innerHeight / 2;
+      const visibleSection = SECTION_IDS.map((id) =>
+        document.getElementById(id)
+      )
+        .filter(Boolean)
+        .find((section) => {
+          const bounds = section.getBoundingClientRect();
+
+          return (
+            bounds.top <= viewportMiddle &&
+            bounds.bottom >= viewportMiddle
+          );
+        });
+
+      if (!visibleSection) return;
+
+      const sectionId = visibleSection.id;
+      updateActiveHash(sectionId);
+
+      if (sectionId === "home" && window.scrollY <= 2) {
+        setHomeScrollEnabled(false);
+        updateUrlHash("home");
+      } else if (sectionId !== "home") {
+        setHomeScrollEnabled(true);
+      }
+    };
+
+    const handleLocationChange = () => {
+      const sectionId = getSectionIdFromHash();
+
+      setHomeScrollEnabled(
+        sectionId !== "home" || window.scrollY > 2
+      );
+      updateActiveHash(sectionId);
+    };
+
+    window.addEventListener("scroll", updateFromScroll, {
+      passive: true,
+    });
+    window.addEventListener("hashchange", handleLocationChange);
+    window.addEventListener("popstate", handleLocationChange);
+    updateFromScroll();
+
+    return () => {
+      window.removeEventListener("scroll", updateFromScroll);
+      window.removeEventListener("hashchange", handleLocationChange);
+      window.removeEventListener("popstate", handleLocationChange);
+    };
+  }, [updateActiveHash, updateUrlHash]);
+
+  useEffect(() => {
+    function handleEscape(event) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+
+    function handleResize() {
+      if (window.innerWidth > 750) setMenuOpen(false);
+    }
+
+    window.addEventListener("keydown", handleEscape);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      scrollCleanupRef.current?.();
+      scrollCleanupRef.current = null;
+    };
+  }, []);
+
+  function handleSectionNavigation(event, sectionId) {
+    event.preventDefault();
+    scrollToSection(sectionId);
+  }
+
+  function handleScrollDown() {
+    scrollToSection("Services");
   }
 
   return (
     <>
-      {/* HEADER */}
       <header className="site-header">
-
         {activeHash === "#home" && (
-          <a className="brand" href="#home">
+          <a
+            className="brand"
+            href="#home"
+            onClick={(event) =>
+              handleSectionNavigation(event, "home")
+            }
+          >
             Sumitdev.
           </a>
         )}
 
-        {/* NAVIGATION */}
         <nav
           className={`site-nav ${menuOpen ? "is-open" : ""}`}
           id="main-navigation"
@@ -237,51 +331,40 @@ function HomePage({ children }) {
               key={href}
               className={activeHash === href ? "active" : ""}
               href={href}
-              onClick={() => {
-                setActiveHash(href);
-                setHomeScrollEnabled(true);
-                setMenuOpen(false);
-              }}
+              onClick={(event) =>
+                handleSectionNavigation(event, href.slice(1))
+              }
             >
               <span>{label}</span>
             </a>
           ))}
         </nav>
 
-        {/* MOBILE MENU */}
         <button
           className="menu-toggle"
           type="button"
           aria-controls="main-navigation"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen((prev) => !prev)}
+          onClick={() => setMenuOpen((previous) => !previous)}
         >
-          <img
-            className="menu-icon"
-            src={menuIcon}
-            alt=""
-          />
+          <img className="menu-icon" src={menuIcon} alt="" />
         </button>
       </header>
 
-      {/* MODERN CUSTOM SCROLLER */}
       <ModernScroller
-        sections={["home", "Services", "contact"]}
+        sections={SECTION_IDS}
         position="right"
-        onNavigate={handleScrollerNavigation}
+        onNavigate={(sectionId) => scrollToSection(sectionId)}
       />
 
-      {/* HERO SECTION */}
       <section className="hero" id="home">
-
         <div className="hero-visual" aria-hidden="true">
           <img src={heroDeveloper} alt="" />
         </div>
 
         <ProjectCarousel />
 
-        {/* SCROLL DOWN BUTTON */}
         <ScrollDownButton
           onClick={handleScrollDown}
           isLocked={isScrolling}
@@ -290,7 +373,6 @@ function HomePage({ children }) {
         {children}
 
         <HomepageBackground />
-
       </section>
     </>
   );

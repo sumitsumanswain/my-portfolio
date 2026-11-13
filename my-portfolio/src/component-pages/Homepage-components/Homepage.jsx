@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import "./background.css";
 import "./navigation.css";
 
-import ServicePage from "./Servicepage-components/Servicepage.jsx";
 import ScrollDownButton from "./Scrolldownbutton.jsx";
 import HomepageBackground from "./background.jsx";
 import ProjectCarousel from "./ProjectCarousel.jsx";
@@ -162,8 +161,6 @@ function HomePage({ children }) {
 
         <HomepageBackground />
       </section>
-
-      <ServicePage />
     </>
   );
 }

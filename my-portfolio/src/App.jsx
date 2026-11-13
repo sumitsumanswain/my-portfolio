@@ -3,6 +3,7 @@ import HomePage from "./component-pages/Homepage-components/Homepage";
 import HeroLeftSection from "./component-pages/Homepage-components/Heroleftsection";
 import HeroRightSection from "./component-pages/Homepage-components/Herorightsection";
 import ServicePage from "./component-pages/Homepage-components/Servicepage-components/Servicepage.jsx";
+import ContactForm from "./component-pages/Homepage-components/Contactform-components/Contactform.jsx";
 import "./App.css";
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
         <HeroRightSection />
       </HomePage>
       <ServicePage />
+      <ContactForm />
     </>
   );
 }

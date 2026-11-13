@@ -29,7 +29,7 @@ function HomePage({ children }) {
 
   const scrollingRef = useRef(false);
 
-  // CONTROL HOMEPAGE SCROLL LOCK
+  // HOMEPAGE SCROLL LOCK
   useEffect(() => {
     document.documentElement.classList.toggle(
       "homepage-scroll-locked",
@@ -43,7 +43,7 @@ function HomePage({ children }) {
     };
   }, [homeScrollEnabled]);
 
-  // DETECT ACTIVE SECTION
+  // ACTIVE SECTION DETECTION
   useEffect(() => {
     function updateActiveSection() {
       const viewportMiddle = window.innerHeight / 2;
@@ -106,6 +106,22 @@ function HomePage({ children }) {
     };
   }, []);
 
+  // COMMON SMOOTH SCROLL FUNCTION
+  function scrollToTarget(target) {
+    if (!target) return;
+
+    setHomeScrollEnabled(true);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    });
+  }
+
   // SCROLL DOWN BUTTON ACTION
   function handleScrollDown() {
     if (scrollingRef.current) return;
@@ -120,9 +136,9 @@ function HomePage({ children }) {
     scrollingRef.current = true;
     setIsScrolling(true);
 
-    // Unlock homepage
-    setHomeScrollEnabled(true);
     setActiveHash("#Services");
+    setMenuOpen(false);
+    setHomeScrollEnabled(true);
 
     let stopTimer;
     let fallbackTimer;
@@ -143,7 +159,6 @@ function HomePage({ children }) {
       setIsScrolling(false);
     }
 
-    // Detect when scrolling stops
     function handleScroll() {
       clearTimeout(stopTimer);
 
@@ -160,12 +175,10 @@ function HomePage({ children }) {
       once: true,
     });
 
-    // Safety fallback
     fallbackTimer = window.setTimeout(() => {
       finishScrolling();
     }, 12000);
 
-    // Wait for homepage unlock before scrolling
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         services.scrollIntoView({
@@ -173,18 +186,36 @@ function HomePage({ children }) {
           block: "start",
         });
 
-        // Handle case where target is already in position
-        if (Math.abs(services.getBoundingClientRect().top - 110) < 3) {
+        if (
+          Math.abs(services.getBoundingClientRect().top) < 3
+        ) {
           finishScrolling();
         }
       });
     });
   }
 
+  // MODERN SCROLLER NAVIGATION
+  function handleScrollerNavigation(sectionId) {
+    const target = document.getElementById(sectionId);
+
+    if (!target) {
+      console.error(`Section with id="${sectionId}" not found.`);
+      return;
+    }
+
+    setHomeScrollEnabled(true);
+    setActiveHash(`#${sectionId}`);
+    setMenuOpen(false);
+
+    scrollToTarget(target);
+  }
+
   return (
     <>
       {/* HEADER */}
       <header className="site-header">
+
         {activeHash === "#home" && (
           <a className="brand" href="#home">
             Sumitdev.
@@ -226,17 +257,24 @@ function HomePage({ children }) {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((prev) => !prev)}
         >
-          <img className="menu-icon" src={menuIcon} alt="" />
+          <img
+            className="menu-icon"
+            src={menuIcon}
+            alt=""
+          />
         </button>
       </header>
 
+      {/* MODERN CUSTOM SCROLLER */}
       <ModernScroller
         sections={["home", "Services", "contact"]}
         position="right"
+        onNavigate={handleScrollerNavigation}
       />
 
       {/* HERO SECTION */}
       <section className="hero" id="home">
+
         <div className="hero-visual" aria-hidden="true">
           <img src={heroDeveloper} alt="" />
         </div>
@@ -252,6 +290,7 @@ function HomePage({ children }) {
         {children}
 
         <HomepageBackground />
+
       </section>
     </>
   );

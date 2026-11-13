@@ -22,7 +22,9 @@ export default function ModernScroller({
         return rect.top <= middle && rect.bottom >= middle;
       });
 
-      if (index !== -1) setActiveIndex(index);
+      if (index !== -1) {
+        setActiveIndex(index);
+      }
     };
 
     window.addEventListener("scroll", updateActiveSection, {
@@ -63,7 +65,9 @@ export default function ModernScroller({
     >
       <button
         className="scroller-arrow"
-        onClick={() => scrollToSection(Math.max(0, activeIndex - 1))}
+        onClick={() =>
+          scrollToSection(Math.max(0, activeIndex - 1))
+        }
         disabled={activeIndex === 0}
         aria-label="Previous section"
       >

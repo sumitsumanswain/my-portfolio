@@ -20,6 +20,20 @@
   
 }
 
+/* HOMEPAGE SCROLL LOCK */
+
+html.homepage-scroll-locked,
+body.homepage-scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+
 .hero-visual img {
   display: block;
   width: 100%;

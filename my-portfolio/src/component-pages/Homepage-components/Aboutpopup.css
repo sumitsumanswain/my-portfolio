@@ -23,8 +23,13 @@
 .about-popup {
   position: relative;
   width: min(100%, 1250px);
+  height: min(90vh, 760px);
   max-height: 90vh;
   overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
   padding: 60px 75px;
   border: 1px solid rgba(181, 139, 234, 0.22);
   border-radius: 16px;
@@ -37,6 +42,24 @@
     0 25px 80px rgba(0, 0, 0, 0.6);
 
   animation: popupEnter 0.45s cubic-bezier(.2, .8, .2, 1);
+}
+
+.about-popup::-webkit-scrollbar {
+  width: 8px;
+}
+
+.about-popup::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.about-popup::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.75);
+}
+
+.about-popup::-webkit-scrollbar-thumb:hover {
+  background: #b98aff;
 }
 
 /* ================================
@@ -421,6 +444,7 @@
   }
 
   .about-popup {
+    height: 92vh;
     max-height: 92vh;
     padding: 55px 22px 30px;
   }

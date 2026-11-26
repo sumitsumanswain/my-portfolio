@@ -126,7 +126,7 @@
 .rail-tooltip {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 14px);
+  bottom: calc(100% + -10px);
 
   width: max-content;
   max-width: 200px;            /* NEW: box never grows wider than this */
@@ -262,7 +262,7 @@
 
   .rail-tooltip {
     left: 50%;
-    bottom: calc(100% + 10px);
+    bottom: calc(100% + -20px);
     top: auto;
 
     transform: translate(-50%, 8px);

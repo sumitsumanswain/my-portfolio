@@ -3,7 +3,7 @@ import {
   FaGithub,
   FaLinkedin,
   FaInstagram,
-  FaWhatsapp,
+  FaTwitter,
 } from "react-icons/fa";
 
 import "./Herorightsection.css";
@@ -31,11 +31,11 @@ const socialLinks = [
     glow: "rgba(225, 48, 108, 0.75)",
   },
   {
-    name: "WhatsApp",
-    icon: <FaWhatsapp />,
-    url: "https://wa.me/91XXXXXXXXXX",
-    color: "#25d366",
-    glow: "rgba(37, 211, 102, 0.75)",
+    name: "Twitter",
+    icon: <FaTwitter />,
+    url: "https://x.com/sumitsumandev",
+    color: "#1da1f2",
+    glow: "rgba(29, 161, 242, 0.75)",
   },
 ];
 

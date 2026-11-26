@@ -3,8 +3,8 @@ import {
   FaGithub,
   FaLinkedin,
   FaInstagram,
-  FaTwitter,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 import "./Herorightsection.css";
 
@@ -32,7 +32,7 @@ const socialLinks = [
   },
   {
     name: "Twitter",
-    icon: <FaTwitter />,
+    icon: <FaXTwitter />,
     url: "https://x.com/sumitsumandev",
     color: "#1da1f2",
     glow: "rgba(29, 161, 242, 0.75)",

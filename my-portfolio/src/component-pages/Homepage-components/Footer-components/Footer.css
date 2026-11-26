@@ -1,0 +1,128 @@
+.site-footer {
+  padding: 70px 5% 28px;
+  background: #202734;
+  color: #aeb5bf;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.footer-brand,
+.footer-contact {
+  max-width: 440px;
+}
+
+.footer-logo,
+.footer-contact h2 {
+  margin: 0 0 16px;
+  color: #f1f3f5;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+.footer-logo span {
+  color: #aeb5bf;
+  font-family: monospace;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.footer-role {
+  margin-bottom: 12px;
+  color: #c3c8cf;
+  font-size: 16px;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.footer-description {
+  max-width: 390px;
+  line-height: 1.7;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.footer-contact h2 {
+  text-transform: capitalize;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 16px;
+  color: #aeb5bf;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.footer-contact-item svg {
+  flex: 0 0 auto;
+  color: #c3c8cf;
+  transition: color 0.25s ease, filter 0.25s ease;
+}
+
+.footer-contact-item:hover,
+.footer-contact-item:focus-visible,
+.footer-contact-item:hover svg,
+.footer-contact-item:focus-visible svg,
+.footer-role:hover,
+.footer-description:hover,
+.footer-contact h2:hover,
+.footer-logo:hover,
+.footer-logo:hover span {
+  color: #fff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+}
+
+.footer-contact-item:hover svg,
+.footer-contact-item:focus-visible svg {
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.7));
+}
+
+.footer-bottom {
+  width: min(1180px, 100%);
+  margin: 54px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(174, 181, 191, 0.35);
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    padding: 52px 7% 24px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 38px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-brand,
+  .footer-contact {
+    max-width: 440px;
+    text-align: center;
+  }
+
+  .footer-description {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .footer-contact-item {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+  }
+}

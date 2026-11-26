@@ -45,6 +45,9 @@ function HomePage({ children }) {
     () => `#${getSectionIdFromHash()}`
   );
   const [isScrolling, setIsScrolling] = useState(false);
+  const [showMenuButton, setShowMenuButton] = useState(
+    () => getSectionIdFromHash() === "home" && window.scrollY <= 2
+  );
 
   const scrollingRef = useRef(false);
   const scrollCleanupRef = useRef(null);
@@ -236,6 +239,7 @@ function HomePage({ children }) {
 
       const sectionId = visibleSection.id;
       updateActiveHash(sectionId);
+      setShowMenuButton(sectionId === "home" && window.scrollY <= 2);
 
       if (sectionId === "home" && window.scrollY <= 2) {
         setHomeScrollEnabled(false);
@@ -251,6 +255,7 @@ function HomePage({ children }) {
       setHomeScrollEnabled(
         sectionId !== "home" || window.scrollY > 2
       );
+      setShowMenuButton(sectionId === "home" && window.scrollY <= 2);
       updateActiveHash(sectionId);
     };
 
@@ -322,6 +327,15 @@ function HomePage({ children }) {
           id="main-navigation"
           aria-label="Main navigation"
         >
+          <button
+            className="nav-close"
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+
           {[
             ["#home", "HOME"],
             ["#Services", "SERVICES"],
@@ -341,7 +355,9 @@ function HomePage({ children }) {
         </nav>
 
         <button
-          className="menu-toggle"
+          className={`menu-toggle ${
+            menuOpen || !showMenuButton ? "is-hidden" : ""
+          }`}
           type="button"
           aria-controls="main-navigation"
           aria-expanded={menuOpen}

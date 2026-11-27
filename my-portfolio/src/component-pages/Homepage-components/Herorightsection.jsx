@@ -26,7 +26,7 @@ const socialLinks = [
   {
     name: "Instagram",
     icon: <FaInstagram />,
-    url: "https://instagram.com/yourusername",
+    url: "https://www.instagram.com/jaganssumit/",
     color: "#e1306c",
     glow: "rgba(225, 48, 108, 0.75)",
   },

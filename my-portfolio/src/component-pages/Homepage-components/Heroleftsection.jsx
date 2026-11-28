@@ -65,8 +65,8 @@ export default function HeroLeftSection() {
 
         <div className="hero-actions">
           <a
-            href="/JAGAN%20(RESUMA).jpg"
-            download="JAGAN (RESUMA).jpg"
+            href="/Sumitdev-Resume.jpg"
+            download="Sumitdev-Resume.jpg"
             className="download-btn"
           >
             Download CV <span>↗</span>
